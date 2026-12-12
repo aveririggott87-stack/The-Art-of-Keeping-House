@@ -1,4 +1,4 @@
-import {rooms,tasks,taskWorkflow} from './tasks.js?v=10.9.3';
+import {rooms,tasks,taskWorkflow} from './tasks.js?v=10.9.4';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
 export const fresh=()=>({version:1,tasks:structuredClone(tasks),day:1,dayDate:new Date().toISOString(),history:[],xp:0,world:{Christmas:0,Botanical:0},counts:{},session:null,parking:[],loads:[],rewards:[],quests:[],weeklyGoal:25,settings:{skin:'Christmas',work:50,rest:10,sound:true,speech:false,volume:.4,voiceVolume:.4,ambientVolume:.2,ambient:false,ambientSound:'None',video:true,colors:{}},updated:0});
 export function localDay(date=new Date()){const d=new Date(date);return Number.isNaN(+d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -38,17 +38,22 @@ export function planDetails(s,mode,minutes,energy,room,selected=[],priority={}){
  return {queue,mode,full,reset,target:Math.max(0,Number(minutes)||0),estimate:queue.reduce((n,t)=>n+Number(t.min),0),eligible,baseCount,disabled,oneOff,notScheduled:Math.max(0,baseCount-queue.length),note};
 }
 export function plan(...args){return planDetails(...args).queue;}
-// Session work is provisional until every planned task is completed.
+// Session work is provisional until every task is completed or explicitly skipped.
 export function durableSnapshot(s){return JSON.stringify({...s,session:null});}
-export function stageTask(a,seconds=0){const t=a?.queue[a.index];if(!t)return false;a.completed ||= [];a.records ||= {};if(a.completed.includes(t.id))return false;a.completed.push(t.id);a.records[t.id]=Math.max(0,Number(seconds)||0);a.worked=(a.worked||0)+a.records[t.id];return true;}
+export function stageTask(a,seconds=0){const t=a?.queue[a.index];if(!t)return false;a.completed ||= [];a.records ||= {};if(taskResolved(a,t.id))return false;a.completed.push(t.id);a.records[t.id]=Math.max(0,Number(seconds)||0);a.worked=(a.worked||0)+a.records[t.id];return true;}
+export function taskResolved(a,id){return !!(a?.completed?.includes(id)||a?.skipped?.includes(id));}
+export function skipTask(a){const t=a?.queue?.[a.index];if(!t||taskResolved(a,t.id))return false;(a.skipped ||= []).push(t.id);return true;}
 export function commitSession(s,a){
- if(!a?.queue?.length||a.committed||s.history.some(h=>h.kind==='session'&&h.sessionId===a.id)||!a.queue.every(t=>a.completed.includes(t.id)))return null;
+ if(!a?.queue?.length||a.committed||s.history.some(h=>h.kind==='session'&&h.sessionId===a.id)||!a.queue.every(t=>taskResolved(a,t.id)))return null;
  const before=s.xp;let credited=0,repeated=0;
- for(const t of a.queue){if(t.todoId){const item=s.parking.find(x=>x.id===t.todoId);if(item)item.done=true;continue;}
+ const skipped=a.queue.filter(t=>a.skipped?.includes(t.id)).length;
+ const completed=a.queue.filter(t=>a.completed.includes(t.id)&&!a.skipped?.includes(t.id));
+ if(!completed.length){a.committed=true;return {xp:0,credited:0,repeated:0,total:0,skipped};}
+ for(const t of completed){if(t.todoId){const item=s.parking.find(x=>x.id===t.todoId);if(item)item.done=true;continue;}
  const seconds=a.records?.[t.id]||0;const xp=finish(s,t,seconds);if(xp)credited++;else {repeated++;s.history.unshift({id:uid(),taskId:t.id,name:t.name,room:t.room,category:t.category,date:new Date().toISOString(),seconds,xp:0,kind:'task',credited:false,skin:s.settings.skin});}}
  // Repeat cleaning is permitted, but a previously credited recurrence does not earn more task or village XP.
  let bonus=credited?50:0;if(bonus){award(s,bonus);s.counts[s.settings.skin+':sessions']=(s.counts[s.settings.skin+':sessions']||0)+1;checkWeekly(s);}
- s.history.unshift({id:uid(),sessionId:a.id,kind:'session',name:a.mode+' completed',date:new Date().toISOString(),xp:bonus});a.committed=true;return {xp:s.xp-before,credited,repeated,total:a.queue.length};
+ s.history.unshift({id:uid(),sessionId:a.id,kind:'session',name:a.mode+' completed'+(skipped?' ('+skipped+' skipped)':''),date:new Date().toISOString(),xp:bonus,skipped});a.committed=true;return {xp:s.xp-before,credited,repeated,total:completed.length,skipped};
 }
 export function resetBoard(s){s.xp=0;s.world=Object.fromEntries(Object.keys(s.world).map(k=>[k,0]));s.counts={};s.quests=[];s.boardResetAt=Date.now();s.session=null;}
 

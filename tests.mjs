@@ -55,3 +55,19 @@ assert.equal(taskPriority({id:'5-1',days:1}),'High');assert.equal(taskPriority({
 assert.equal(taskPriority({id:'custom',days:7}),'Normal');
 const timedReset=planDetails(fresh(),'Apartment reset',300,'Medium','Entire apartment',[],{fitTime:true});assert(timedReset.estimate<=300);assert(timedReset.queue.length<61);assert(timedReset.reset&&!timedReset.full);assert(timedReset.queue.every((t,i)=>!i||timedReset.queue[i-1].phase<=t.phase));assert.equal(planDetails(fresh(),'Apartment reset',300,'Medium','Entire apartment').queue.length,61);
 console.log('Priority override, tight time budgets, scope, recurrence, effort and optional timed reset tests passed');
+
+// Skipping is distinct from completing: no recurrence, quest, XP or history credit.
+{
+ const {skipTask,taskResolved}=await import('./engine.js');
+ const state=fresh(), queue=structuredClone(state.tasks.slice(0,3));
+ const session={id:'mixed-skip',mode:'Quick clean',queue,index:0,completed:[],skipped:[],records:{},worked:0};
+ state.session=session; const initial=durableSnapshot(state);
+ assert(skipTask(session));assert(taskResolved(session,queue[0].id));assert(!stageTask(session,50));assert(!skipTask(session));
+ session.index=1;assert(stageTask(session,20));assert.equal(commitSession(state,session),null);assert.equal(durableSnapshot(state),initial);
+ session.index=2;assert(skipTask(session));const result=commitSession(state,session);
+ assert.equal(result.total,1);assert.equal(result.skipped,2);assert.equal(result.credited,1);assert(result.xp>0);
+ assert.equal(state.history.filter(h=>h.kind==='task').length,1);assert.equal(state.tasks[0].done,'');assert.equal(state.tasks[2].done,'');assert.equal(state.history[0].skipped,2);assert.equal(commitSession(state,session),null);
+ const empty=fresh();const all={id:'all-skipped',mode:'Quick clean',queue:empty.tasks.slice(0,1),index:0,completed:[],records:{}};assert(skipTask(all));assert.equal(commitSession(empty,all).xp,0);assert.equal(empty.history.length,0);assert.equal(empty.xp,0);
+ const todo=fresh();todo.parking=[{id:'todo-1',done:false}];const t={id:'todo-task',todoId:'todo-1'};const ts={id:'skip-todo',queue:[t],index:0,completed:[],records:{}};skipTask(ts);commitSession(todo,ts);assert.equal(todo.parking[0].done,false);
+ console.log('Skip, final-task skip, all-skipped session, no premature rewards and recurrence protection tests passed');
+}

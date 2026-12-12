@@ -130,3 +130,6 @@ body.home .home-board>.panel{background:color-mix(in srgb,var(--cream) 97%,white
 .home-launch-group{display:flex;flex-direction:column;gap:16px;min-width:0;align-self:start}.home-launch-group>.panel{width:100%;min-width:0;margin:0;padding:20px;box-shadow:0 3px 18px #14291d1a;border:1px solid #20342722;border-radius:14px}body.home .home-launch-group>.panel{background:color-mix(in srgb,var(--cream) 97%,white)}
 @media(max-width:1000px){.home-launch-group{gap:12px;grid-row-end:auto!important}.home-launch-group>.panel{padding:18px}}
 @media(max-width:500px){.home-launch-group>.panel{padding:15px}}
+
+/* V10.9.4: distinguish skipped chores from completed chores in Focus. */
+.timeline-skipped .timeline-node{background:#e4e8e5;color:#53645a;border-color:#9aaa97}.timeline-skipped strong{color:#53645a}.timeline-skipped small{color:#53645a}

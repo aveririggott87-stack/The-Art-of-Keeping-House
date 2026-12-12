@@ -96,21 +96,37 @@ main[data-page=home]>.focus-webpart{width:100%;max-width:720px;justify-self:cent
 @media(min-width:1250px){main[data-page=home]>.focus-webpart{grid-column:1;width:100%;max-width:680px;justify-self:center;align-self:start;margin:0}main[data-page=home]>.focus-webpart+.home-approach{grid-column:2;align-self:start}.home-approach .approaches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:740px){.focus-webpart .session-focus .focus-secondary button{flex:1 1 auto}.focus-webpart .session-focus h1{overflow-wrap:anywhere}}
 
-/* V10.9.2: compact masthead, independent workspace columns; focus exists only during a session. */
-main[data-page=home]{display:flex;flex-direction:column;gap:16px;max-width:1360px;width:calc(100% - 48px);padding:0 0 48px;margin:20px auto 0}
-main[data-page=home]>.panel,main[data-page=home]>.home-workspace{margin:0;min-width:0}
-main[data-page=home]>.home-hero{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;align-self:stretch;padding:20px 24px;min-height:0}
-.home-hero-copy{min-width:0}.home-hero-copy h1{font-size:clamp(26px,3vw,38px);margin:0 0 5px}.home-hero-copy p{margin:0;font-size:15px}.home-hero-actions{flex-shrink:0;justify-content:flex-end}
-.home-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;width:100%}
-.home-column{display:flex;flex-direction:column;gap:16px;min-width:0;align-items:stretch}.home-column>.panel{margin:0;width:100%;min-width:0}
-.home-column>.focus-webpart{max-width:none;margin:0}.home-column>.focus-webpart .session-focus{max-width:100%}
-.home-approach .approaches{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.home-approach .start-options{margin-top:0;margin-bottom:0}.home-approach form{gap:12px}.home-approach .fit-reset{margin:0}.home-approach form>small{line-height:1.45}
-.home-planner-card #homePlanner{padding:0;margin:0;border:0;border-radius:0}.home-planner-card #homePlanner summary{font-size:20px;color:var(--ink);font-weight:600}.home-planner-card #homePlanner[open] summary{padding-bottom:10px!important;border-bottom:1px solid #38664125}.home-planner-card .plan-builder{margin-top:14px}
-.home-support-column .adventure-summary{padding:20px}.home-support-column .adventure-stats{gap:10px}.home-support-column .adventure-stats>div{padding-right:8px}.home-support-column .adventure-stats>div:last-child{padding-right:0}
-main[data-page=home]>.home-discoveries,main[data-page=home]>.progress-panel,main[data-page=home]>.history-panel{width:100%}
-@media(max-width:960px){main[data-page=home]{width:calc(100% - 32px);gap:12px}.home-workspace{grid-template-columns:1fr;gap:12px}.home-column{gap:12px}main[data-page=home]>.home-hero{padding:18px;flex-wrap:wrap;gap:12px}.home-hero-actions{justify-content:flex-start;flex-shrink:1}.home-column>.focus-webpart{width:100%;max-width:680px;align-self:center}}
-@media(max-width:500px){main[data-page=home]{width:calc(100% - 24px);margin-top:12px}.home-hero-copy h1{font-size:28px}.home-hero-actions{width:100%}.home-hero-actions button{flex:1 1 auto}.home-approach .approaches{gap:8px}.home-support-column .adventure-summary{padding:16px}}
-
 /* Task Library actions: edit, enable/disable, delete. */
 .library-row .checklist-actions{grid-template-columns:72px 100px 78px}.library-row .checklist-actions>button{margin:0!important}.library-row .checklist-actions>button:first-child{border-color:var(--dark)}
 @media(max-width:740px){.library-row .checklist-actions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* V10.9.3 — dashboard-wide responsive composition. Cards keep their natural height. */
+main[data-page=home]{display:block;width:calc(100% - clamp(28px,4vw,112px));max-width:3000px;margin:18px auto 0;padding:0 0 44px}
+main[data-page=home]>.home-hero{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:20px;padding:15px 22px;margin:0 0 16px;min-height:0;align-self:auto;border-radius:14px}
+.home-hero-copy{min-width:0}.home-hero-copy h1{font-size:clamp(27px,2.1vw,36px);margin:0 0 3px;line-height:1.15}.home-hero-copy p{font-size:15px;margin:0;line-height:1.4}.home-hero-actions{flex-shrink:0;justify-content:flex-end}
+.home-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0;isolation:isolate}
+.home-board>.panel{width:100%;max-width:none;min-width:0;margin:0;align-self:start;padding:20px;box-shadow:0 3px 18px #14291d1a;border:1px solid #20342722;border-radius:14px}
+body.home .home-board>.panel{background:color-mix(in srgb,var(--cream) 97%,white)}
+.home-board.packed{grid-auto-rows:4px;row-gap:0;grid-auto-flow:row dense;margin-bottom:-16px}
+.home-board>.focus-webpart{max-width:none;justify-self:stretch}
+.home-board .focus-webpart .session-focus{max-width:100%;margin-top:10px}
+.home-board .focus-webpart .session-focus h1{font-size:clamp(27px,2.1vw,34px);margin:12px 0 6px}
+.home-board .focus-webpart .session-focus .clock{font-size:clamp(48px,4.5vw,70px);line-height:1.05;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+.home-board .focus-webpart .session-focus p{margin-bottom:9px}.home-board .focus-webpart .session-focus .phase-guide,.home-board .focus-webpart .session-focus .next-task{padding:9px 12px;margin:9px 0}
+.home-board .session-timeline,.home-board .task-microsteps,.home-board .focus-order{margin:9px 0;padding:10px 12px}.home-board .session-timeline ol{max-height:280px}
+.home-board .focus-webpart .session-focus .focus-secondary{gap:7px;margin-top:9px}.home-board .focus-webpart .session-focus .focus-secondary button{padding:8px 11px;min-height:40px}.home-board .session-bank-note{margin-top:10px!important;font-size:12px}
+.home-board .home-approach form{gap:11px}.home-board .home-approach .start-options{margin:0}.home-board .home-approach .approaches{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0;gap:8px}.home-board .home-approach .fit-reset{margin:0}.home-board .home-approach form>small{line-height:1.4}.home-board .home-approach .forms{gap:10px 14px}
+.home-planner-card #homePlanner{padding:0;margin:0;border:0;border-radius:0}.home-planner-card #homePlanner summary{font-size:20px;color:var(--ink);font-weight:600}.home-planner-card #homePlanner[open] summary{padding-bottom:10px!important;border-bottom:1px solid #38664125}.home-planner-card .plan-builder{margin-top:14px}
+.home-board .adventure-summary{padding:20px}.home-board .adventure-stats{gap:10px}.home-board .adventure-stats>div{padding-right:8px}.home-board .adventure-stats>div:last-child{padding-right:0}
+.home-board .metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.home-board .metric-card{padding:6px 10px;border-right:1px solid #20342720}.home-board .metric-card:nth-child(2n){border-right:0}.home-board .metric{font-size:26px}.home-board .dashboard-grid{grid-template-columns:1fr}.home-board .discovery-grid{grid-template-columns:1fr;gap:8px}.home-board .history-panel .history-content{max-height:380px;overflow:auto}.home-board .todo-row{flex-wrap:wrap}.home-board .todo-row>.row{flex:0 1 auto}.home-board .todo-list{margin-top:10px}.home-board .todo-list details{margin-top:8px}.home-board #customSelect{max-height:320px;overflow:auto}.home-board .panel h2{font-size:20px;margin-bottom:8px}.home-board .panel .row>h2{margin-bottom:0}
+.home-board .history-panel summary{font-size:20px}.home-board .home-todos form .row>button{margin:0}.home-board .panel .notice{overflow-wrap:anywhere}
+@media(min-width:1120px){header{flex-wrap:nowrap;gap:20px;padding:13px clamp(20px,2vw,56px)}header .brand{font-size:clamp(24px,2.1vw,32px);flex:none}header nav{width:auto;flex:1;gap:4px}header #account{order:2;flex:none;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header nav a{white-space:nowrap;padding:8px 10px}}
+@media(min-width:1650px){.home-board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:2380px){.home-board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){main[data-page=home]{max-width:760px;width:calc(100% - 32px)}.home-board{grid-template-columns:1fr;gap:12px}.home-board.packed{grid-auto-rows:auto;row-gap:12px;grid-auto-flow:row;margin-bottom:0}.home-board.packed>.panel{grid-row-end:auto!important}.home-board>.panel{padding:18px}main[data-page=home]>.home-hero{flex-wrap:wrap;gap:10px;padding:16px 18px}.home-hero-actions{justify-content:flex-start;flex-shrink:1}}
+@media(max-width:500px){main[data-page=home]{width:calc(100% - 24px);margin-top:12px}.home-board>.panel{padding:15px}.home-hero-copy h1{font-size:28px}.home-hero-actions{width:100%}.home-hero-actions button{flex:1 1 auto}.home-board .home-approach .forms{grid-template-columns:1fr}.home-board .focus-webpart .session-focus .focus-secondary button{flex:1 1 auto}}
+
+/* Planning belongs together; the group is packed as a single dashboard item. */
+.home-launch-group{display:flex;flex-direction:column;gap:16px;min-width:0;align-self:start}.home-launch-group>.panel{width:100%;min-width:0;margin:0;padding:20px;box-shadow:0 3px 18px #14291d1a;border:1px solid #20342722;border-radius:14px}body.home .home-launch-group>.panel{background:color-mix(in srgb,var(--cream) 97%,white)}
+@media(max-width:1000px){.home-launch-group{gap:12px;grid-row-end:auto!important}.home-launch-group>.panel{padding:18px}}
+@media(max-width:500px){.home-launch-group>.panel{padding:15px}}

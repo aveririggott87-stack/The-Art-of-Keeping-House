@@ -1,4 +1,4 @@
-# The Art of Keeping House — V11.3
+# The Art of Keeping House — V11.4
 
 A woodland-themed cleaning companion with a persistent village, seasonal collections and practical focus sessions.
 
@@ -23,6 +23,12 @@ In your **existing Supabase project**:
 3. Sign in to the site. Open **Settings > Audio**, choose **Annabel (ElevenLabs)**, enable **Spoken task instructions**, preview the voice, and save settings.
 
 The voice ID is `tiLGT9eftokjCKvXtgmt`. Requests send only the spoken text to ElevenLabs, and require an authenticated online connection. Playback may consume your ElevenLabs plan credits. The website caches up to 180 generated phrases per browser (cache clearing or changing browsers may cause regeneration). Browser voice remains available if the function has not been deployed, the provider refuses a request, your quota runs out, or you are offline. A provider fallback is reported when previewing. Audio previews and music/ambience are initiated by user interaction; mobile browser playback policies may differ.
+
+## V11.4 refinement
+- Removed the separate Home sound panel entirely. Four global circular icon controls (Ambience, Music, Voice, Chimes) now sit at the right end of the navigation bar, with brass-filled enabled states and muted, slashed disabled states.
+- At narrower widths, a circular Sound button opens the same four controls in a compact toolbar menu. The menu supports keyboard navigation, Escape and outside-click dismissal.
+- Audio switches work everywhere without rerendering or clearing the active cleaning plan. Settings checkboxes reflect changes to narration and chimes from the toolbar; volume and ambience source remain in Settings. Tavern remains the default. Browser playback still requires an interaction after reloading.
+- No changes to art, village progress, tokens, session rules, stored data or the database. Updated service-worker cache and module references.
 
 ## V11.3 refinement
 - All eight year-round village discoveries and all 48 seasonal collectibles now use the approved miniature-vignette art direction: elevated map perspective, painterly woodland textures, tiny ground/surface patches, a warm parchment backdrop and season-appropriate details.
@@ -57,6 +63,6 @@ The voice ID is `tiLGT9eftokjCKvXtgmt`. Requests send only the spoken text to El
 
 ## Verification and release boundaries
 
-Run `npm test` with Node.js 22.18+ (or Node 24). Tests cover the cleaning engine, migration, planning order, priorities, complete apartment resets, skip and cancellation, recurring credit, board reset, festival calendar, collections, random-reward guarantee, shop and mocked protected narration endpoint. Local Chromium browser checks use a demo account and test Home, both disclosures, focus launch/minimize/reopen, skipping and completing tasks, all eight radial festival targets, all nine illustration sheets loading correctly, keyboard selection, legacy milestone preservation, illustrated discovery dialog, actual independent audio playback and Settings at 390, 768, 1280, 1920 and 3200 px viewport widths. No live Supabase account data, real ElevenLabs calls or GitHub deployments were exercised. The endpoint and media playback on the deployed site should be verified after installation.
+Run `npm test` with Node.js 22.18+ (or Node 24). Tests cover the cleaning engine, migration, planning order, priorities, complete apartment resets, skip and cancellation, recurring credit, board reset, festival calendar, collections, random-reward guarantee, shop and mocked protected narration endpoint. Local Chromium browser checks use a demo account and test Home, both disclosures, focus launch/minimize/reopen, skipping and completing tasks, all eight radial festival targets, all nine illustration sheets loading correctly, keyboard selection, legacy milestone preservation, illustrated discovery dialog, actual independent audio playback, Settings synchronization, active-session access, and adaptive audio toolbar/menu at 320, 390, 768, 1120, 1279, 1280, 1440, 1920 and 3200 px viewport widths. No live Supabase account data, real ElevenLabs calls or GitHub deployments were exercised. The endpoint and media playback on the deployed site should be verified after installation.
 
 The app's public config contains only the existing publishable Supabase key. Never commit an ElevenLabs secret, Supabase service-role key or database password. User-supplied stock assets are provided for use in this project; ensure the licenses cover your intended public website use. Metamorphous and Inter licenses are included.

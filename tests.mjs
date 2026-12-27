@@ -11,20 +11,17 @@ const active={queue:[{id:'done',room:'A'},{id:'one',room:'A'},{id:'two',room:'B'
 const wf=fresh();const seq=plan(wf,'Apartment reset',720,'High','');assert(seq.findIndex(t=>t.id==='4-1')<seq.findIndex(t=>t.id==='0-5'));assert(seq.findIndex(t=>t.id==='0-8')<seq.findIndex(t=>t.id==='0-5'));assert(seq.findIndex(t=>t.id==='0-5')<seq.findIndex(t=>t.id==='0-10'));assert(seq.every(t=>t.description&&!t.description.startsWith('Finish the named')));const {migrateWorkflow}=await import('./tasks.js');wf.tasks[0].enabled=false;wf.tasks[0].done='2026-01-01';wf.tasks[0].description='Finish the named surface or action only; put supplies away.';migrateWorkflow(wf);assert.equal(wf.tasks[0].enabled,false);assert.equal(wf.tasks[0].done,'2026-01-01');assert(!wf.tasks[0].description.startsWith('Finish the named'));console.log('Workflow order and migration tests passed');
 // Living village markup and progress gating (no browser or account required).
 {
- const {readFileSync}=await import('node:fs'); const {runInNewContext}=await import('node:vm'); const {landmarks}=await import('./tasks.js');
+ const {readFileSync}=await import('node:fs');const {runInNewContext}=await import('node:vm');const {landmarks}=await import('./tasks.js');const {festivals}=await import('./seasons.js');
  const source=readFileSync(new URL('./app.js',import.meta.url),'utf8');
- const fx=source.slice(source.indexOf('const villageWindows='),source.indexOf('function mapView()'));
- const ctx={landmarks}; const renderEffects=runInNewContext(fx+'\nvillageEffects',ctx);
- const empty=renderEffects(()=>0); const full=renderEffects(l=>l.goal); const partial=renderEffects(l=>l.cat==='laundry'?1:0);
- const assert=(v,msg)=>{if(!v)throw Error(msg)};
- assert((empty.match(/class="village-snow layer-/g)||[]).length===74,'ambient snow');
- assert(!empty.includes('class="village-smoke"')&&!empty.includes('class="portal-spark"'),'locked effects hidden');
- assert(partial.includes('fill="url(#windowLight)"')&&!partial.includes('class="village-smoke"'),'progress lights before restoration');
- assert((full.match(/class="village-smoke"/g)||[]).length===20,'restored chimney smoke');
- assert((full.match(/class="portal-spark"/g)||[]).length===22,'unlocked portal effects');
- assert(landmarks.every(l=>l.x>0&&l.x<100&&l.y>0&&l.y<100),'hotspots in bounds');
- assert(source.includes("l.cat==='secret'&&count(l)<l.goal?'':"),'secret marker gated');
- console.log('Village effect generation, progress gating and hotspot bounds passed');
+ const fx=source.slice(source.indexOf('const chimneys='),source.indexOf('function wheelView('));
+ const ctx={landmarks,s:{},villageCount:()=>0,festivalUpgrades:()=>[]};
+ const effect=runInNewContext(fx+'\nvillageEffects',ctx);
+ assert.equal((effect(festivals[0],()=>0).match(/scene-particle snow/g)||[]).length,66);
+ assert(effect(festivals[4],()=>0).includes('scene-particle mote'));assert(!effect(festivals[0],()=>0).includes('chimney-effect'));
+ assert.equal((effect(festivals[0],l=>l.goal).match(/chimney-effect/g)||[]).length,3);
+ assert(landmarks.every(l=>l.x>0&&l.x<100&&l.y>0&&l.y<100));
+ assert(source.includes("l.cat==='secret'&&count(l)<l.goal?'':"));
+ console.log('New scene effects and landmark coordinates passed');
 }
 
 const {planDetails,durableSnapshot,stageTask,commitSession,resetBoard}=await import('./engine.js');
@@ -70,4 +67,22 @@ console.log('Priority override, tight time budgets, scope, recurrence, effort an
  const empty=fresh();const all={id:'all-skipped',mode:'Quick clean',queue:empty.tasks.slice(0,1),index:0,completed:[],records:{}};assert(skipTask(all));assert.equal(commitSession(empty,all).xp,0);assert.equal(empty.history.length,0);assert.equal(empty.xp,0);
  const todo=fresh();todo.parking=[{id:'todo-1',done:false}];const t={id:'todo-task',todoId:'todo-1'};const ts={id:'skip-todo',queue:[t],index:0,completed:[],records:{}};skipTask(ts);commitSession(todo,ts);assert.equal(todo.parking[0].done,false);
  console.log('Skip, final-task skip, all-skipped session, no premature rewards and recurrence protection tests passed');
+}
+
+// Wheel dates, migration, independent festival records, tokens and no duplicate reward credit.
+{
+ const {festivalAt,nextFestival,festivals,villageCount,stageFestivalReward,collection,buyFestivalItem,festivalLedger,festivalUpgrades}=await import('./seasons.js');
+ for(const f of festivals){const date=new Date(2027,f.date[0]-1,f.date[1],12);assert.equal(festivalAt(date).id,f.id);}
+ assert.equal(festivalAt(new Date(2027,0,15)).id,'Yule');assert.equal(festivalAt(new Date(2027,11,20)).id,'Samhain');assert.equal(nextFestival(new Date(2027,0,15)).event.id,'Imbolc');
+ const g=fresh();g.counts={'Christmas:laundry':3,'Botanical:laundry':2,'Yule:laundry':1,'Christmas:dishes':4,'Botanical:vacuum':3};g.xp=600;
+ assert.equal(villageCount(g,'laundry'),6);assert.equal(villageCount(g,'secret'),1);assert.equal(g.xp,600);
+ const winter=new Date(2027,0,2);assert.equal(stageFestivalReward(g,{credited:0},winter),null);assert.equal(festivalLedger(g).tokens,0);
+ for(let i=0;i<5;i++)stageFestivalReward(g,{credited:4},winter,()=>.99);
+ assert.deepEqual(collection(g,'Yule').found.sort(),[0,1,2,3,4]);assert.equal(festivalLedger(g).tokens,10);
+ assert(!buyFestivalItem(g,'Ostara',winter));assert(buyFestivalItem(g,'Yule',winter));assert(!buyFestivalItem(g,'Yule',winter));assert.equal(festivalLedger(g).tokens,4);assert.equal(festivalUpgrades(g)[0].id,'Yule');
+ stageFestivalReward(g,{credited:1},new Date(2027,2,21),()=>.99);assert.equal(collection(g,'Ostara').sessions,1);assert.equal(collection(g,'Yule').found.length,6);
+ resetBoard(g);assert.equal(festivalLedger(g).tokens,0);assert.equal(collection(g,'Yule').found.length,0);assert.equal(g.tasks.length,61);
+ const {skipTask}=await import("./engine.js");const tx=fresh();const session={id:'season-test',mode:'Quick clean',queue:tx.tasks.slice(0,2),index:0,completed:[],skipped:[],records:{}};
+ stageTask(session,5);assert.equal(tx.festival,undefined);assert.equal(commitSession(tx,session),null);session.index=1;skipTask(session);const result=commitSession(tx,session);assert(result.festival);const snapshot=durableSnapshot(tx);assert.equal(commitSession(tx,session),null);assert.equal(durableSnapshot(tx),snapshot);
+ console.log('Wheel calendar, preserved legacy progression, seasonal milestones, mystery pity, shop, upgrade and transactional festival tests passed');
 }

@@ -354,3 +354,58 @@ button.home-village-relic{display:block;width:100%;aspect-ratio:1;padding:3px;mi
 /* The sidebar preview is only a shortcut; maintain a single compact inventory row. */
 .wheel-collection-preview .mini-collection{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:9px 0}
 .wheel-collection-preview .mini-relic{font-size:16px}
+
+/* V11.2 – independent, accessible sound switches; subtle wheel markers aligned to spokes. */
+.home-sound-strip.panel{padding:11px 16px!important;margin:0 0 14px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}
+.home-sound-strip h2{font-size:17px;margin:0}
+.sound-switches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:stretch}
+button.sound-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;padding:7px 10px;color:var(--dark);background:#f2eee5;border:1px solid #29383439;border-radius:8px;font-weight:600;font-size:12px;text-align:left}
+button.sound-switch[aria-checked=true]{border-color:#4f5e59;background:#e2e5da}
+.switch-label{line-height:1.25;overflow-wrap:normal}
+.switch-state{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.switch-track{display:block;width:32px;height:18px;background:#787c7b;border-radius:20px;position:relative;box-shadow:inset 0 0 0 1px #29383430;transition:background .16s}
+.switch-track i{position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fffdf7;transition:transform .16s}
+.sound-switch[aria-checked=true] .switch-track{background:#293834}
+.sound-switch[aria-checked=true] .switch-track i{transform:translateX(14px)}
+.switch-word{font-size:11px;line-height:1;text-align:right;min-width:17px;color:#4f5e59;font-weight:700}
+.sound-switch[aria-checked=true] .switch-word{color:#293834}
+.illustrated-wheel .wheel-artwork{z-index:1}
+.illustrated-wheel button.wheel-sector,.illustrated-wheel button.wheel-sector:hover,.illustrated-wheel button.wheel-sector:focus-visible,.illustrated-wheel button.wheel-sector.chosen,.illustrated-wheel button.wheel-sector.current-festival:not(.chosen),.illustrated-wheel button.wheel-sector.current-festival:not(.chosen):hover,.illustrated-wheel button.wheel-sector.current-festival:not(.chosen):focus-visible{z-index:2;background:transparent!important;filter:none;outline:none}
+.illustrated-wheel button.wheel-sector .wheel-marker{display:none;left:var(--marker-x);top:var(--marker-y);width:15px;height:15px;border-radius:50%;background:#ddd7ca;border:2px solid #293834;box-shadow:0 0 0 2px #f1ece2;transform:translate(-50%,-50%);pointer-events:none}
+.illustrated-wheel button.wheel-sector.current-festival:not(.chosen) .wheel-marker{display:block;width:10px;height:10px;border-radius:2px;background:#293834;border:1px solid #e9dfcc;box-shadow:0 0 0 1px #293834;transform:translate(-50%,-50%) rotate(45deg)}
+.illustrated-wheel button.wheel-sector.chosen .wheel-marker{display:block;background:#b39b72;border:2px solid #293834;box-shadow:0 0 0 2px #f1ece2}
+.illustrated-wheel button.wheel-sector.chosen.current-festival .wheel-marker::after{content:'';position:absolute;width:5px;height:5px;border-radius:1px;background:#293834;top:50%;left:50%;transform:translate(-50%,-50%) rotate(45deg)}
+.illustrated-wheel button.wheel-sector:hover:not(.chosen):not(.current-festival) .wheel-marker,.illustrated-wheel button.wheel-sector:focus-visible:not(.chosen):not(.current-festival) .wheel-marker{display:block;background:#ddd7ca;border-color:#4f5e59}
+.illustrated-wheel button.wheel-sector:focus-visible .wheel-marker{box-shadow:0 0 0 3px #b39b72,0 0 0 5px #f1ece2}
+@media(max-width:1050px){.home-sound-strip.panel{gap:10px;grid-template-columns:1fr}.home-sound-strip h2{font-size:15px}.sound-switches{gap:7px}}
+@media(max-width:650px){.sound-switches{grid-template-columns:repeat(2,minmax(0,1fr))}.home-sound-strip.panel{padding:10px 12px!important;margin-bottom:12px}.sound-switches button.sound-switch{font-size:12px;min-height:44px}}
+/* Natural still-life discoveries benefit from a little more image area without expanding the grid. */
+.village-collectible .collectible-art{width:112px;height:112px}
+.treasure-art:has(.village-art){width:180px;height:180px}
+.reveal-stage:has(.village-art){height:210px}
+@media(max-width:480px){.village-collectible .collectible-art{width:90px;height:90px}}
+main[data-page=home]>.home-sound-strip.panel{margin:0 0 14px}
+@media(max-width:650px){main[data-page=home]>.home-sound-strip.panel{margin-bottom:12px}}
+/* V11.3: approved miniature map-vignette artwork for every collection. */
+.collectible-art.season-art,.mini-relic.season-art{background-image:var(--sprite-image)!important;background-size:300% 200%!important;background-position:var(--sprite-x) var(--sprite-y)!important;background-repeat:no-repeat!important;color:transparent!important;font-size:0!important}
+.collectible-art.season-art,.village-collectible .collectible-art{width:112px;height:112px;border-radius:9px;border:1px solid #b39b7270}
+.collectible-art.season-art{display:block;aspect-ratio:1}
+.collectible.locked .collectible-art.season-art{filter:grayscale(.92) brightness(.92);opacity:.61}
+.collectible.found .collectible-art.season-art{box-shadow:0 0 0 2px #b39b7250}
+.collectible-art.mystery-art{width:112px;height:112px;border-radius:9px;border:1px solid #b39b7270;display:grid;place-items:center;font-size:32px}
+@media(max-width:480px){.collectible-art.season-art,.village-collectible .collectible-art,.collectible-art.mystery-art{width:90px;height:90px}}
+/* Keep the illustrated inventory compact while retaining readable goal text. */
+@media(min-width:1181px){
+  .festival-journal .festival-collection{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .festival-journal .collectible .collectible-art{align-self:center}
+  .village-journal .village-collectible{display:grid;grid-template-columns:112px minmax(0,1fr);grid-auto-rows:min-content;gap:6px 12px;align-items:start;min-height:158px;padding:12px}
+  .village-journal .village-collectible .collectible-art{grid-column:1;grid-row:1/span 5}
+  .village-journal .village-collectible>strong,.village-journal .village-collectible>small,.village-journal .village-collectible>.collectible-state,.village-journal .village-collectible>.collection-progress,.village-journal .village-collectible>button{grid-column:2;min-width:0;max-width:100%}
+  .village-journal .village-collectible>.collectible-state,.village-journal .village-collectible>.secret-hint{margin-top:0}
+  .village-journal .village-collectible>button{min-height:38px;font-size:11px;padding:6px 8px}
+  .village-journal .village-collectible .collection-progress{margin-top:2px}
+}
+@media(min-width:1181px) and (max-width:1390px){
+  .village-journal .village-collectible{grid-template-columns:88px minmax(0,1fr)}
+  .village-journal .village-collectible .collectible-art{width:88px;height:88px}
+}

@@ -86,3 +86,6 @@ console.log('Priority override, tight time budgets, scope, recurrence, effort an
  stageTask(session,5);assert.equal(tx.festival,undefined);assert.equal(commitSession(tx,session),null);session.index=1;skipTask(session);const result=commitSession(tx,session);assert(result.festival);const snapshot=durableSnapshot(tx);assert.equal(commitSession(tx,session),null);assert.equal(durableSnapshot(tx),snapshot);
  console.log('Wheel calendar, preserved legacy progression, seasonal milestones, mystery pity, shop, upgrade and transactional festival tests passed');
 }
+
+assert.equal(fresh().settings.ambientSound,'Tavern','New settings default to the supplied tavern ambience');
+console.log('V11.2 default ambient selection passed');

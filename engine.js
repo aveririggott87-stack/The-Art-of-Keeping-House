@@ -1,7 +1,7 @@
-import {festivalAt,stageFestivalReward,villageCount} from './seasons.js?v=11.1';
-import {rooms,tasks,taskWorkflow} from './tasks.js?v=11.1';
+import {festivalAt,stageFestivalReward,villageCount} from './seasons.js?v=11.3';
+import {rooms,tasks,taskWorkflow} from './tasks.js?v=11.3';
 export const uid=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2);
-export const fresh=()=>({version:1,tasks:structuredClone(tasks),day:1,dayDate:new Date().toISOString(),history:[],xp:0,world:{Christmas:0,Botanical:0},counts:{},session:null,parking:[],loads:[],rewards:[],quests:[],weeklyGoal:25,settings:{skin:'Christmas',work:50,rest:10,sound:true,speech:false,volume:.4,voiceVolume:.4,ambientVolume:.2,ambient:false,ambientSound:'None',video:true,colors:{}},updated:0});
+export const fresh=()=>({version:1,tasks:structuredClone(tasks),day:1,dayDate:new Date().toISOString(),history:[],xp:0,world:{Christmas:0,Botanical:0},counts:{},session:null,parking:[],loads:[],rewards:[],quests:[],weeklyGoal:25,settings:{skin:'Christmas',work:50,rest:10,sound:true,speech:false,volume:.4,voiceVolume:.4,ambientVolume:.2,ambient:false,ambientSound:'Tavern',video:true,colors:{}},updated:0});
 export function localDay(date=new Date()){const d=new Date(date);return Number.isNaN(+d)?'':`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 export function rollover(s,now=new Date()){const today=localDay(now);if(s.localDay===today)return false;const previous=s.localDay||localDay(s.dayDate);if(previous!==today)s.day=(s.day||1)+1;s.localDay=today;s.dayDate=now.toISOString();return true}
 export const due=(t,s)=>{if(t.enabled===false)return false;if(t.deferUntil&&new Date(t.deferUntil)>new Date())return false;if(t.weekday!==''&&t.weekday!=null&&Number(t.weekday)!==new Date().getDay())return false;if(!t.done)return true;if(t.days===0)return false;if(t.days===1)return localDay(t.done)!==localDay();return Date.now()-Date.parse(t.done)>=t.days*86400000};

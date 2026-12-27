@@ -308,3 +308,49 @@ header nav a.active,.tag,.resume-focus{background:var(--accent)}
   .nav-full{display:none}.nav-short{display:inline}
   #toast{width:calc(100% - 28px);max-width:420px;bottom:12px;padding:12px;font-size:13px}
 }
+
+/* V11.1: supplied Wheel artwork, exact radial hit targets, year-round discovery inventory. */
+.illustrated-wheel.season-wheel{width:min(100%,310px);height:auto;aspect-ratio:1;position:relative;isolation:isolate;background:none;box-shadow:none;border:0;border-radius:0}
+.illustrated-wheel.season-wheel::before{display:none}
+.wheel-artwork{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:brightness(.64) saturate(.78);z-index:2}
+button.wheel-sector{position:absolute;display:block;box-sizing:border-box;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;clip-path:var(--sector);background:transparent;transform:none;overflow:visible;cursor:pointer;z-index:1}
+button.wheel-sector:hover,button.wheel-sector:focus-visible{background:#b39b7240;filter:none}
+button.wheel-sector.chosen{background:#b39b7277}
+button.wheel-sector.current-festival:not(.chosen){background:#4f5e591b}
+button.wheel-sector.current-festival:not(.chosen):hover,button.wheel-sector.current-festival:not(.chosen):focus-visible{background:#4f5e5940}
+button.wheel-sector:focus-visible{outline:none;background:#b39b72a6}
+button.wheel-sector .wheel-marker{display:none;position:absolute;left:var(--marker-x);top:var(--marker-y);transform:translate(-50%,-50%);width:9px;height:9px;border:1.5px solid #293834;background:#ddd7ca;border-radius:50%;pointer-events:none}
+button.wheel-sector.chosen .wheel-marker{display:block;background:#b39b72;border:2px solid #293834}
+button.wheel-sector.current-festival .wheel-marker{display:block;box-shadow:0 0 0 2px #b39b72}
+.wheel-wrap{margin:8px 0 0}
+.wheel-selection{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin:0 0 12px;padding:8px 6px 11px;border-bottom:1px solid var(--line)}
+.wheel-selection strong{font-family:Metamorphous,Georgia,serif;font-weight:400;font-size:17px}.wheel-selection small{font-size:11px}
+.wheel-aside{padding:14px}
+.token-rule{display:block;color:var(--sage);font-size:12px;line-height:1.55;margin:10px 0;padding:9px 11px;border:1px solid var(--line);border-radius:7px;background:#f2eee5}
+.home-board .token-rule{font-size:11px;margin:10px 0}
+.village-art{display:block;background-image:url('village-collectibles.webp');background-size:400% 200%;background-position:var(--sprite-x) var(--sprite-y);background-repeat:no-repeat;border-radius:8px;aspect-ratio:1}
+.village-collectible .collectible-art{width:92px;height:92px;border-radius:10px;border:1px solid #b39b72}
+.village-collectible .collectible-art.village-art{display:block;background-image:url('village-collectibles.webp')!important;background-size:400% 200%!important;background-position:var(--sprite-x) var(--sprite-y)!important}
+.village-collectible.locked .village-art{filter:grayscale(.92) brightness(.84);opacity:.6}
+.village-collectible.found .village-art{box-shadow:0 0 0 3px #b39b7250}
+.village-collection{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+.village-collectible{min-height:210px}.village-collectible .collectible-state{margin-top:auto}.village-collectible .collectible-state+button{margin-top:4px}
+.mystery-art{display:grid;place-items:center;background:#ddd7ca;color:#4f5e59;font-family:Georgia,serif;font-size:32px;aspect-ratio:1}
+.secret-hint{margin-top:auto}
+.home-village-inventory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+button.home-village-relic{display:block;width:100%;aspect-ratio:1;padding:3px;min-height:0;border:1px solid #29383428;background:#f0ece2;border-radius:8px;box-shadow:none}
+.home-village-relic>span{width:100%;height:100%;border-radius:5px}
+.home-village-relic.locked .village-art{filter:grayscale(.9);opacity:.46}
+.home-village-relic.found{border-color:#b39b72;background:#b39b7240}
+.home-village-relic:hover{outline:2px solid #b39b72;outline-offset:1px}
+.home-discoveries>button.secondary{width:100%}
+.relic-large{width:100%;height:100%;border:1px solid #b39b72}
+.treasure-art .relic-large{border-radius:10px}
+#festivalJournal,#villageJournal{scroll-margin-top:105px}
+@media(min-width:1181px){.village-mast{grid-template-columns:minmax(0,1fr) minmax(300px,340px)}.village-mast:has(.is-expanded){grid-template-columns:1fr}}
+@media(min-width:841px) and (max-width:1180px){.household-stack .history-panel{grid-column:1/-1}.village-collection{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:840px){.village-collection{grid-template-columns:repeat(2,minmax(0,1fr))}.wheel-wrap{justify-content:center}.wheel-aside .wheel-collection-preview{margin-top:12px}}
+@media(max-width:480px){.village-collectible .collectible-art{width:76px;height:76px}.village-collectible{min-height:182px}.wheel-aside .wheel-wrap{margin:8px auto}.home-village-inventory{gap:6px}}
+/* The sidebar preview is only a shortcut; maintain a single compact inventory row. */
+.wheel-collection-preview .mini-collection{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:9px 0}
+.wheel-collection-preview .mini-relic{font-size:16px}

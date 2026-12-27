@@ -1,4 +1,4 @@
-# The Art of Keeping House — V11.0
+# The Art of Keeping House — V11.1
 
 A woodland-themed cleaning companion with a persistent village, seasonal collections and practical focus sessions.
 
@@ -24,10 +24,17 @@ In your **existing Supabase project**:
 
 The voice ID is `tiLGT9eftokjCKvXtgmt`. Requests send only the spoken text to ElevenLabs, and require an authenticated online connection. Playback may consume your ElevenLabs plan credits. The website caches up to 180 generated phrases per browser (cache clearing or changing browsers may cause regeneration). Browser voice remains available if the function has not been deployed, the provider refuses a request, your quota runs out, or you are offline. A provider fallback is reported when previewing. Audio previews and music/ambience are initiated by user interaction; mobile browser playback policies may differ.
 
-## What's new
+## V11.1 refinement
+- Your supplied transparent Wheel of the Year artwork replaces the old pie-and-button interface. Eight exactly spaced interactive targets follow the artwork's spokes, with accessible names, selected/current festival states, and a compact collection shortcut. The source artwork uses the name Lammas for Lughnasadh; both names refer to the same event in this site.
+- Cleaning history sits immediately below Your progress. The Village discoveries preview moves beneath the planner to balance the desktop dashboard.
+- Eight illustrated, permanent year-round treasures now use the same discovered/locked card treatment as the festival collection. This combines the old landmark goal list and separate discovery list into one useful collection. Existing landmark categories, thresholds and earned counts are unchanged; no reset is necessary.
+- Token earning rules are displayed on Home, the collection and Quests. The reward formula is unchanged: 2 for a resolved session with at least one newly credited task, plus 1 per 5 newly credited tasks. The six-token seasonal redemption is unchanged.
+- Updated service-worker cache and asset references. No changes to the narration endpoint or Supabase database.
+
+## V11.0 foundation
 
 - Renamed to The Art of Keeping House, with the approved permanent colors #293834, #4f5e59, #787c7b, #b39b72 and #ddd7ca; self-hosted Metamorphous and Inter.
-- Redesigned Home with no redundant introductory hero, collapsed Cleaning history and Choose your approach in that order, smooth disclosure transitions, aligned discoveries, compact active-session view, and an always-available active-session button.
+- Redesigned Home with no redundant introductory hero, collapsed Choose your approach below Quick launch and collapsed Cleaning history directly below Your progress, smooth disclosure transitions, aligned discoveries, compact active-session view, and an always-available active-session button.
 - A single woodland village with permanent progression, a seasonal map, interactive landmarks, responsive compact/expanded map, snow, light, smoke and particle overlays.
 - Wheel of the Year: Yule, Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon and Samhain. The calendar uses fixed representative local dates, not exact astronomical instants. You may explore the collections outside their active season; progress remains and can resume when the festival returns.
 - Six collectibles per festival: four visible milestones, one rare discovery (random chance, guaranteed by the fifth credited session) and one token redemption. Complete a collection to unlock permanent village lights. Tokens and discoveries are awarded only on resolved sessions containing newly credited tasks. Tokens are shared across festivals; earned treasure and village progress never expire. Existing XP and village achievements are migrated into permanent progress, but new festival tokens and treasures are not retroactive.
@@ -37,6 +44,6 @@ The voice ID is `tiLGT9eftokjCKvXtgmt`. Requests send only the spoken text to El
 
 ## Verification and release boundaries
 
-Run `npm test` with Node.js 22.18+ (or Node 24). Tests cover the cleaning engine, migration, planning order, priorities, complete apartment resets, skip and cancellation, recurring credit, board reset, festival calendar, collections, random-reward guarantee, shop and mocked protected narration endpoint. Local Chromium browser checks use a demo account and test Home, both disclosures, focus launch/minimize/reopen, skipping and completing tasks, festival browsing, and Settings at 390, 768, 1280, 1920 and 3200 px viewport widths. No live Supabase account data, real ElevenLabs calls or GitHub deployments were exercised. The endpoint and media playback on the deployed site should be verified after installation.
+Run `npm test` with Node.js 22.18+ (or Node 24). Tests cover the cleaning engine, migration, planning order, priorities, complete apartment resets, skip and cancellation, recurring credit, board reset, festival calendar, collections, random-reward guarantee, shop and mocked protected narration endpoint. Local Chromium browser checks use a demo account and test Home, both disclosures, focus launch/minimize/reopen, skipping and completing tasks, all eight radial festival targets, keyboard selection, legacy milestone preservation, illustrated discovery dialog, and Settings at 390, 768, 1280, 1920 and 3200 px viewport widths. No live Supabase account data, real ElevenLabs calls or GitHub deployments were exercised. The endpoint and media playback on the deployed site should be verified after installation.
 
 The app's public config contains only the existing publishable Supabase key. Never commit an ElevenLabs secret, Supabase service-role key or database password. User-supplied stock assets are provided for use in this project; ensure the licenses cover your intended public website use. Metamorphous and Inter licenses are included.
